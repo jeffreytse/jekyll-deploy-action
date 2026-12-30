@@ -85,12 +85,13 @@ jobs:
       - uses: actions/checkout@v4
 
       # Use GitHub Actions' cache to cache dependencies on servers
+      # If you set `ruby_ver`, add it to the key too, e.g. `-ruby-3.3.0`
       - uses: actions/cache@v4
         with:
           path: |
             .asdf/**
             vendor/bundle
-          key: ${{ runner.os }}-cache-${{ hashFiles('**/cache.key') }}
+          key: ${{ runner.os }}-cache-${{ hashFiles('**/Gemfile.lock') }}
           restore-keys: |
             ${{ runner.os }}-cache-
 
