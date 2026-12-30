@@ -52,6 +52,9 @@ fi
 echo "Initialize environment"
 source ${SCRIPT_DIR}/script/init_environment.sh
 
+# Restore the user's Gemfile however the script exits
+trap 'declare -F post_patch_openssl >/dev/null && post_patch_openssl' EXIT
+
 cd ${JEKYLL_SRC}
 
 # Check and execute pre_build_commands commands
@@ -101,7 +104,7 @@ if [[ "$os_name" != "$(cat $OS_NAME_FILE 2>/dev/null)" ]]; then
 fi
 
 echo "Starting bundle install"
-bundle config cach_all true
+bundle config cache_all true
 bundle config path $BUNDLE_PATH
 bundle install
 
